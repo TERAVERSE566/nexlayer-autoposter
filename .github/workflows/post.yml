@@ -1,7 +1,7 @@
 name: Daily Instagram story
 on:
   schedule:
-    - cron: "0 14 * * *"   # 7:30 PM IST
+       - cron: "0 2 * * *"   # 7:30 AM IST
   workflow_dispatch:
     inputs:
       day: {description: "Ad number 1-14 (posts live)", required: true}
