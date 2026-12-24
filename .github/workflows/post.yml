@@ -1,0 +1,20 @@
+name: Daily Instagram story
+on:
+  schedule:
+    - cron: "0 14 * * *"   # 7:30 PM IST
+  workflow_dispatch:
+    inputs:
+      day: {description: "Ad number 1-14 (posts live)", required: true}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's#/main/ads/#/main/nexlayer-autoposter/ads/#' post.py
+          python3 post.py
+        working-directory: nexlayer-autoposter
+        env:
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          IG_ACCOUNT: anishtoprater566
+          DAY: ${{ inputs.day }}
